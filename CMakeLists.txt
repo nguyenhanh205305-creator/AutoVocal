@@ -6,6 +6,10 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# Option to control whether the plugin is copied to system locations after build.
+# Default is OFF to avoid permission errors for non-admin builds.
+option(ENABLE_POST_BUILD_INSTALL "Copy plugin to system VST3 folder after build" OFF)
+
 if(MSVC)
     add_compile_options(/utf-8)
 endif()
@@ -31,10 +35,8 @@ juce_add_plugin(AutoVocal
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
-    # Re-enable automatic copying of the plugin after build. Note: installing
-    # into system locations (e.g. C:\Program Files\Common Files\VST3) may
-    # require Administrator privileges when building.
-    COPY_PLUGIN_AFTER_BUILD TRUE
+    # Post-build install is controlled by the `ENABLE_POST_BUILD_INSTALL` option (OFF by default).
+    COPY_PLUGIN_AFTER_BUILD ${ENABLE_POST_BUILD_INSTALL}
     VST3_CATEGORIES Fx
 )
 
