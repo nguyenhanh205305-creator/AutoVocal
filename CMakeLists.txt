@@ -31,11 +31,10 @@ juce_add_plugin(AutoVocal
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
-    # Prevent automatic copying into system locations (Program Files)
-    # and instead leave the built plugin in the build artefacts. This avoids
-    # permission errors when building without elevation. Use the `dist`
-    # directory for local deployment.
-    COPY_PLUGIN_AFTER_BUILD FALSE
+    # Re-enable automatic copying of the plugin after build. Note: installing
+    # into system locations (e.g. C:\Program Files\Common Files\VST3) may
+    # require Administrator privileges when building.
+    COPY_PLUGIN_AFTER_BUILD TRUE
     VST3_CATEGORIES Fx
 )
 
@@ -63,10 +62,6 @@ target_link_libraries(AutoVocal PRIVATE
     juce::juce_recommended_warning_flags
 )
 
-# Optional local deploy directory for manual copy/install steps
-set(PLUGIN_DIST_DIR "${CMAKE_BINARY_DIR}/dist")
-add_custom_target(deploy-plugin ALL
-    COMMAND ${CMAKE_COMMAND} -E make_directory "${PLUGIN_DIST_DIR}"
-    COMMENT "Preparing local plugin deploy directory: ${PLUGIN_DIST_DIR}"
-)
+# Note: local deploy helper removed — use the normal post-build copy when
+# building with sufficient privileges, or run the manual copy instructions.
 
