@@ -1,0 +1,21 @@
+HUONG DAN BUILD AUTOVOCAL VST3 TREN WINDOWS + VSCODE
+
+1) Cai dat:
+   - Visual Studio 2022 Build Tools, chon Desktop development with C++
+   - CMake
+   - Git
+   - VSCode + extension CMake Tools
+
+2) Mo thu muc AutoVocal bang VSCode.
+
+3) Chay lenh:
+   cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+   cmake --build build --config Release
+
+4) Lay file VST3:
+   build/AutoVocal_artefacts/Release/VST3/AutoVocal.vst3
+
+5) Copy AutoVocal.vst3 vao thu muc VST3 cua Windows:
+   C:\Program Files\Common Files\VST3\
+
+6) Mo Cubase/DAW va scan plugin.

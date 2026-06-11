@@ -1,0 +1,4 @@
+build/
+.vscode/.cmake/
+.DS_Store
+*.user
